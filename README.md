@@ -15,6 +15,12 @@ The plugin provides leaflet's core and leaflet.markercluster files in js/plugins
 
 In it's current form, it doesn't provide any html/javascript scaffolding, only server-side features. The user must integrate the map in a page itself.
 
+## Bundled Leaflet 0.7.7 (patched)
+
+js/plugins/leaflet/leaflet/leaflet.js and leaflet-src.js are Leaflet 0.7.7 with local changes, in L.TileLayer._createTile, to keep when Leaflet is upgraded: decorative tiles (alt="" and role="presentation"), and the crossOrigin tile layer option of Leaflet 1.x (true gives crossorigin="", a string is used as is), set before the tile is requested.
+
+A map shown in a page served with Cross-Origin-Embedder-Policy: require-corp (the default security headers of the core) must create its tile layer with crossOrigin: true. The tile server must then send CORS headers (OpenStreetMap does): a tile server without them shows no tiles at all.
+
 ## Icons
 
 The main mechanism to use icons is to have a CDI bean named "leaflet-icon-provider-XXX" implement the interface fr.paris.lutece.plugins.leaflet.service.IIconProvider. The implementor must return an icon name. The Java code for pages displaying the map can then call fr.paris.lutece.plugins.leaflet.service.IconService.getIcon() to retrieve the icon name from the resource.

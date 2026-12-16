@@ -2908,6 +2908,11 @@ L.TileLayer = L.Class.extend({
 		// tiles are decorative: empty alternative text, as in Leaflet 1.x
 		tile.alt = '';
 		tile.setAttribute('role', 'presentation');
+		// crossOrigin option, as in Leaflet 1.x: set before src (see _loadTile), so that the tiles are requested in CORS mode
+		// and accepted by the pages served with Cross-Origin-Embedder-Policy: require-corp
+		if (this.options.crossOrigin || this.options.crossOrigin === '') {
+			tile.crossOrigin = this.options.crossOrigin === true ? '' : this.options.crossOrigin;
+		}
 
 		tile.onselectstart = tile.onmousemove = L.Util.falseFn;
 
