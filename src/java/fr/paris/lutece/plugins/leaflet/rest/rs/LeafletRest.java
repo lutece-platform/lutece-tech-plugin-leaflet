@@ -136,7 +136,7 @@ public class LeafletRest
     {
         if ( popupContentProviderInstance.isUnsatisfied( ) )
         {
-            AppLogService.error(
+            AppLogService.info(
                 "Leaflet popup rest API: No provider found for provider '{}' , document ID '{}'", strProvider, strIdDocument
             );
             throw new WebApplicationException( 404 );
