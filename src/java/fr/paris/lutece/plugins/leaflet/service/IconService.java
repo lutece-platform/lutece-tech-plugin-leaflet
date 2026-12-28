@@ -34,7 +34,8 @@
 package fr.paris.lutece.plugins.leaflet.service;
 
 import fr.paris.lutece.portal.service.datastore.DatastoreService;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.util.ReferenceItem;
 import fr.paris.lutece.util.ReferenceList;
 
@@ -52,6 +53,7 @@ import java.util.HashSet;
  */
 public class IconService
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     private static final String BEAN_PREFIX = "leaflet-icon-provider-";
     private static final String DATASTORE_PREFIX = "leaflet.icon.";
     private static final String DATASTORE_ICONS_PREFIX = DATASTORE_PREFIX + "icons.";
@@ -115,11 +117,11 @@ public class IconService
     {
         if ( instance.isAmbiguous( ) )
         {
-            AppLogService.error( "icon API: Multiple providers found for '{}', iconKey '{}'", strProvider, strIconKey );
+            LOGGER.error( "icon API: Multiple providers found for '{}', iconKey '{}'", strProvider, strIconKey );
         }
         else
         {
-            AppLogService.error( "icon API: Provider '{}' not found, iconKey '{}'", strProvider, strIconKey );
+            LOGGER.error( "icon API: Provider '{}' not found, iconKey '{}'", strProvider, strIconKey );
         }
     }
 }
