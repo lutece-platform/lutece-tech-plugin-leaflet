@@ -33,6 +33,9 @@
  */
 package fr.paris.lutece.plugins.leaflet.rest.rs;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Instance;
 import jakarta.enterprise.inject.literal.NamedLiteral;
@@ -51,7 +54,6 @@ import fr.paris.lutece.plugins.leaflet.rest.service.IPopupContentProvider;
 import fr.paris.lutece.plugins.leaflet.service.CorsUtils;
 import fr.paris.lutece.plugins.rest.service.RestConstants;
 import fr.paris.lutece.portal.service.i18n.I18nService;
-import fr.paris.lutece.portal.service.util.AppLogService;
 import fr.paris.lutece.portal.service.util.AppPropertiesService;
 
 
@@ -63,6 +65,7 @@ import fr.paris.lutece.portal.service.util.AppPropertiesService;
 @Path( RestConstants.BASE_PATH + "leaflet" )
 public class LeafletRest
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     private static final String BEAN_PREFIX = "leaflet-rest-popup-provider-";
     private static final String PARAMETER_PROVIDER = "provider";
     private static final String PARAMETER_ID_DOCUMENT = "id_document";
@@ -118,7 +121,7 @@ public class LeafletRest
                 .build();
         }
 
-        AppLogService.debug( "Leaflet popup rest API: icon was null" );
+        LOGGER.debug( "Leaflet popup rest API: icon was null" );
         throw new WebApplicationException( 404 );
     }
 
@@ -136,17 +139,14 @@ public class LeafletRest
     {
         if ( popupContentProviderInstance.isUnsatisfied( ) )
         {
-            AppLogService.info(
-                "Leaflet popup rest API: No provider found for provider '{}' , document ID '{}'", strProvider, strIdDocument
-            );
+            // The provider comes from the request: this is not an error of the application
+            LOGGER.debug( "Leaflet popup rest API: no provider found for the requested name" );
             throw new WebApplicationException( 404 );
         }
 
         if ( popupContentProviderInstance.isAmbiguous( ) )
         {
-            AppLogService.error(
-                "Leaflet popup rest API: Multiple providers found for provider '{}' , document ID '{}'", strProvider, strIdDocument
-            );
+            LOGGER.error( "Leaflet popup rest API: several providers have the name '{}'", strProvider );
             throw new WebApplicationException( 404 );
         }
 
